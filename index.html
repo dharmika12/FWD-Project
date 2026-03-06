@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trusted Digital Election Voting Framework</title>
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<!-- Move dark mode toggle inside header -->
+<header>
+<div id="mainHeader" class="header">
+    <h1>Trusted Digital Election Voting Framework</h1>
+    <button id="darkModeToggle" onclick="toggleDarkMode()">Dark Mode</button>
+</div>
+</header>
+
+<div id="electionTimer" class="timer"></div>
+
+<div id="notification" class="notification"></div>
+
+<!-- VOTER LOGIN -->
+<div id="loginPage" class="card" style="width:400px;margin:40px auto;">
+<h3>Voter Login</h3>
+<input type="text" id="userid" placeholder="User ID">
+<input type="password" id="password" placeholder="Password">
+<input type="number" id="age" placeholder="Age">
+<input type="text" id="country" placeholder="Country">
+<div id="loginError" class="error"></div>
+<button class="primary-btn" onclick="login()">Login</button>
+<button class="primary-btn" onclick="showAdminLogin()">Admin Login</button>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLoginPage" class="card hidden" style="width:400px;margin:40px auto;">
+<h3>Admin Login</h3>
+<input type="text" id="adminUser" placeholder="Admin ID">
+<input type="password" id="adminPass" placeholder="Password">
+<div id="adminError" class="error"></div>
+<button class="primary-btn" onclick="adminLogin()">Login</button>
+<button class="primary-btn" onclick="backToVoter()">Back</button>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard" class="card hidden">
+<h3>Admin Dashboard</h3>
+<button class="primary-btn" onclick="showVoters()">View Registered Voters</button>
+<button class="primary-btn" onclick="showPieChart()">View Pie Chart + %</button>
+<button class="primary-btn" onclick="showWinner()">Show Winner</button>
+<button class="primary-btn" onclick="confirmReset()">Reset Election</button>
+<button class="primary-btn" onclick="logoutAdmin()">Logout</button>
+<div id="voterList"></div>
+<div id="chartSection" class="hidden">
+<canvas id="voteChart"></canvas>
+</div>
+<div id="winnerSection" class="hidden">
+<h3>Winner</h3>
+<h2 id="winnerText"></h2>
+</div>
+</div>
+
+<!-- USER DASHBOARD -->
+<div id="dashboard" class="hidden">
+<div class="main">
+<div class="sidebar">
+<button onclick="showProfile()">👤 Profile</button>
+<button onclick="showInstructions()">📘 Voting Instructions</button>
+<button onclick="showVoting()">🗳 Voting</button>
+<button onclick="showBarGraphUser()">📊 Live Graph</button>
+<button onclick="showReceipt()">🧾 Receipt</button>
+<button class="primary-btn" onclick="logout()">🚪 Logout</button>
+</div>
+<div class="content">
+
+<!-- Instructions -->
+<div id="instructionSection" class="card">
+<h3>About Voting</h3>
+<p>This digital voting system provides a secure and transparent platform for conducting elections. 
+It ensures that each eligible voter can cast their vote only once. 
+The system maintains fairness, accuracy, and real-time result updates.</p>
+<hr>
+<h3>Voting Instructions:</h3>
+
+<ol type="i">
+<li>View your profile details to confirm your information.</li>
+<li>Read the voting instructions carefully before casting your vote.</li>
+<li>Go to the Voting section and select your preferred party/candidate.</li>
+<li>Click “Submit Vote” to cast your vote.</li>
+<li>You can vote only once, and changes are not allowed after submission.</li>
+<li>Check the live vote graph to see current voting statistics.</li>
+<li>Download or view your voting receipt as confirmation.</li>
+<li>Logout securely after completing the voting process.</li>
+
+</ol>
+</div>
+
+<div id="profileSection" class="card"></div>
+
+<div id="votingSection" class="card hidden">
+<h3>Select Your Party</h3>
+<div id="candidateList"></div>
+<button class="primary-btn" onclick="submitVote()">Submit Vote</button>
+<div id="voteMsg"></div>
+</div>
+
+<div id="receiptSection" class="card hidden"></div>
+
+<div id="barChartSection" class="card hidden">
+<h3>Live Votes</h3>
+<canvas id="userBarChart"></canvas>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
